@@ -1,128 +1,108 @@
+import FeatureGrid from './components/FeatureGrid';
+import SectionDivider from './components/SectionDivider';
+import Button from './components/Button';
+import PageHeader from './components/PageHeader';
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Zero Fat Apps | Lean, Fast, AI-Powered Tools",
-  description: "Zero bloat. Zero clutter. Just lean, fast, AI-powered tools designed for humans who value efficiency.",
+  title: "Zero Fat Apps",
+  description: "Precision-built tools for a leaner digital world",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Zero Fat Apps",
+    description: "Precision-built tools for a leaner digital world",
+    url: "/",
+    type: "website",
+  },
 };
 
-export default function HomePage() {
+export default function Home() {
+  const features = [
+    {
+      title: "Geometric Structure",
+      description: "Every interface is built on a strict grid system for clarity and predictability."
+    },
+    {
+      title: "Utility‑First",
+      description: "Each tool solves one problem with laser‑focused precision and zero bloat."
+    },
+    {
+      title: "AI‑Enhanced",
+      description: "Simple surfaces powered by intelligent engines that remove friction."
+    },
+    {
+      title: "Instant Load",
+      description: "No spinners, no delays — tools appear the moment you need them."
+    },
+    {
+      title: "Minimal Cognitive Load",
+      description: "Interfaces that disappear so the workflow becomes the experience."
+    },
+    {
+      title: "Scalable Design",
+      description: "A modular system that expands cleanly across apps and platforms."
+    }
+  ];
+
   return (
-    <main className="min-h-screen bg-white selection:bg-black selection:text-white">
-      {/* HERO */}
-      <section className="relative min-h-screen flex items-center justify-center px-6">
-        <div
-          className="absolute inset-0 opacity-[0.03] pointer-events-none"
-          style={{
-            backgroundImage: "radial-gradient(#000 1px, transparent 0)",
-            backgroundSize: "24px 24px",
-          }}
+    <div className="w-full">
+      {/* Hero Section */}
+      <section className="w-full pb-24 text-center fade-in">
+        <PageHeader
+          title="Precision‑Built Tools"
+          subtitle="for a Leaner Digital World"
+          accent="#6B6B6B"
         />
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-black/5 blur-[160px] rounded-full pointer-events-none" />
-        
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <h1 className="text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight mb-8 leading-[1.05]">
-            Zero Fat Apps
-          </h1>
-          <p className="text-xl md:text-2xl text-zinc-600 mb-12 max-w-2xl mx-auto">
-            Lean, fast, AI-powered tools with zero bloat.
-          </p>
-          
-          <div className="flex flex-wrap gap-4 justify-center">
-            <a
-              href="/apps/snap-and-sense"
-              className="px-8 py-4 bg-black text-white rounded-md text-sm font-medium hover:bg-zinc-800 transition"
-            >
-              Explore Apps
-            </a>
-            <a
-              href="/about"
-              className="px-8 py-4 border border-black rounded-md text-sm font-medium hover:bg-black hover:text-white transition"
-            >
-              Learn More
-            </a>
-          </div>
+
+        <p className="text-lg text-zinc-600 max-w-2xl mx-auto leading-relaxed">
+          Zero Fat Apps builds geometric, utility‑first tools engineered for clarity, speed, and
+          frictionless workflows. No clutter. No noise. Just pure forward motion.
+        </p>
+
+        {/* Hero Image */}
+        <div className="mt-16 flex justify-center">
+          <img
+            src="/images/hero-main.png"
+            alt="Zero Fat Apps Hero"
+            className="w-full max-w-3xl opacity-95"
+          />
+        </div>
+
+        <div className="mt-10 flex justify-center gap-4">
+          <Button variant="primary" href="/apps">
+            Explore Apps
+          </Button>
+          <Button variant="secondary" href="/blog">
+            Read the Blog
+          </Button>
         </div>
       </section>
 
-      {/* APPS SHOWCASE */}
-      <section className="py-32 px-6 bg-zinc-50">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-16 text-center">
-            Our Apps
-          </h2>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            <a
-              href="/apps/snap-and-sense"
-              className="bg-white p-8 rounded-lg border border-zinc-200 hover:border-black transition group"
-            >
-              <h3 className="text-2xl font-bold mb-3 group-hover:text-zinc-600 transition">
-                Snap and Sense
-              </h3>
-              <p className="text-zinc-600">
-                AI-powered image recognition and analysis. Snap a photo and get instant insights.
-              </p>
-            </a>
-            
-            <a
-              href="/apps/snap-extract"
-              className="bg-white p-8 rounded-lg border border-zinc-200 hover:border-black transition group"
-            >
-              <h3 className="text-2xl font-bold mb-3 group-hover:text-zinc-600 transition">
-                Snap Extract
-              </h3>
-              <p className="text-zinc-600">
-                Extract text and data from images instantly with AI-powered OCR technology.
-              </p>
-            </a>
-            
-            <a
-              href="/apps/personal-fashion-assistant"
-              className="bg-white p-8 rounded-lg border border-zinc-200 hover:border-black transition group"
-            >
-              <h3 className="text-2xl font-bold mb-3 group-hover:text-zinc-600 transition">
-                Personal Fashion Assistant
-              </h3>
-              <p className="text-zinc-600">
-                Your AI-powered personal stylist. Get outfit recommendations tailored to you.
-              </p>
-            </a>
-          </div>
-        </div>
+      <SectionDivider />
+
+      {/* Geometric Feature Grid */}
+      <section className="w-full mb-32 fade-in-up">
+        <h2 className="text-3xl font-semibold text-center mb-12 text-[#6B6B6B]">
+          The Zero Fat Framework
+        </h2>
+        <FeatureGrid features={features} />
       </section>
 
-      {/* CTA */}
-      <section className="py-32 px-6">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-            Ready to get started?
-          </h2>
-          <p className="text-xl text-zinc-600 mb-10">
-            Discover tools designed for efficiency and simplicity.
-          </p>
-          <a
-            href="/blog"
-            className="inline-block px-8 py-4 border border-black rounded-md text-sm font-medium hover:bg-black hover:text-white transition"
-          >
-            Read Our Blog
-          </a>
-        </div>
-      </section>
+      <SectionDivider />
 
-      {/* FOOTER */}
-      <footer className="py-12 px-6 border-t border-zinc-200">
-        <div className="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-6 text-sm text-zinc-500">
-          <div>
-            © {new Date().getFullYear()} Zero Fat Apps. All rights reserved.
-          </div>
-          <div className="flex gap-6">
-            <a href="/about" className="hover:text-black transition">About</a>
-            <a href="/blog" className="hover:text-black transition">Blog</a>
-            <a href="/privacy" className="hover:text-black transition">Privacy</a>
-            <a href="/terms" className="hover:text-black transition">Terms</a>
-          </div>
-        </div>
-      </footer>
-    </main>
+      {/* About Section */}
+      <section className="w-full pb-32 text-center fade-in">
+        <h2 className="text-3xl font-semibold text-[#6B6B6B]">
+          A Philosophy of Precision
+        </h2>
+        <p className="mt-6 text-lg text-zinc-600 leading-relaxed max-w-4xl mx-auto">
+          Zero Fat Apps is built on geometric clarity and ruthless simplicity.  
+          Every pixel, every line, every interaction is intentional.  
+          The result is software that feels engineered — not decorated.
+        </p>
+      </section>
+    </div>
   );
 }
