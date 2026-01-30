@@ -8,7 +8,7 @@ export default function Footer() {
 					className="w-[180px] opacity-90"
 				/>
 				<p className="text-sm text-[#6B6B6B]">
-					© {new Date().getFullYear()} Zero Fat Apps — Built with clarity, speed, and intention.
+					© {new Date().getFullYear()} Zero Fat Apps / Hess Labs, LLC — Built with clarity, speed, and intention.
 				</p>
 				<div className="flex gap-6 text-sm text-[#6B6B6B]">
 					<a href="/privacy" className="hover:text-black transition">Privacy</a>
