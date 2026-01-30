@@ -25,6 +25,15 @@ export default function BlogPage() {
         accent="#6B6B6B"
       />
 
+      {/* Hero Image */}
+      <div className="mt-16 mb-12 flex justify-center">
+        <img
+          src="/images/hero-main.png"
+          alt="Zero Fat Apps Blog"
+          className="w-full max-w-3xl opacity-95"
+        />
+      </div>
+
       <div className="w-full flex justify-center mb-12">
         <div className="w-24 h-1 bg-gradient-to-r from-black/10 via-black/40 to-black/10 rounded-full" />
       </div>

@@ -25,6 +25,15 @@ export default function ContactPage() {
         accent="#6B6B6B"
       />
 
+      {/* Hero Image */}
+      <div className="mt-16 mb-12 flex justify-center">
+        <img
+          src="/images/hero-main.png"
+          alt="Contact Zero Fat Apps"
+          className="w-full max-w-3xl opacity-95"
+        />
+      </div>
+
       <div className="max-w-md mx-auto border border-zinc-300 rounded-xl p-8 bg-white/60 mb-12">
         <p className="text-zinc-600 mb-4 text-center">
           Email us at:

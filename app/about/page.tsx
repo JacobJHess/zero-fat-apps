@@ -24,6 +24,15 @@ export default function AboutPage() {
         subtitle="We build lean, fast, AI-powered tools with zero bloat."
         accent="#6B6B6B"
       />
+
+      {/* Hero Image */}
+      <div className="mt-16 mb-12 flex justify-center">
+        <img
+          src="/images/hero-main.png"
+          alt="About Zero Fat Apps"
+          className="w-full max-w-3xl opacity-95"
+        />
+      </div>
       
       <div className="max-w-3xl mx-auto">
         <div className="prose prose-zinc max-w-none">
