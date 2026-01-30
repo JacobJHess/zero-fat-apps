@@ -1,25 +1,42 @@
+import PageHeader from '../../components/PageHeader';
+import Button from '../../components/Button';
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Snap and Sense | Zero Fat Apps",
   description: "AI-powered image recognition and analysis tool. Snap a photo and get instant insights.",
+  alternates: {
+    canonical: "/apps/snap-and-sense",
+  },
+  openGraph: {
+    title: "Snap and Sense | Zero Fat Apps",
+    description: "AI-powered image recognition and analysis tool. Snap a photo and get instant insights.",
+    url: "/apps/snap-and-sense",
+    type: "website",
+  },
 };
 
 export default function SnapAndSensePage() {
   return (
-    <main className="min-h-screen bg-white selection:bg-black selection:text-white px-6 py-20">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-16">
-          <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight mb-6">
-            Snap and Sense
-          </h1>
-          <p className="text-zinc-600 text-lg">
-            AI-powered image recognition and analysis
-          </p>
-        </div>
+    <div className="w-full">
+      <PageHeader 
+        title="Snap and Sense" 
+        subtitle="AI-powered image recognition and analysis"
+        accent="#6B6B6B"
+      />
 
+      {/* Hero Image */}
+      <div className="mt-16 mb-12 flex justify-center">
+        <img
+          src="/images/hero-main.png"
+          alt="Snap and Sense"
+          className="w-full max-w-3xl opacity-95"
+        />
+      </div>
+
+      <div className="max-w-3xl mx-auto">
         <div className="prose prose-zinc max-w-none mb-16">
-          <h2>Features</h2>
+          <h2 className="text-2xl font-semibold text-[#6B6B6B]">Features</h2>
           <ul>
             <li>Instant image recognition using advanced AI</li>
             <li>Detailed object detection and classification</li>
@@ -27,38 +44,26 @@ export default function SnapAndSensePage() {
             <li>Fast processing with accurate results</li>
           </ul>
 
-          <h2>How It Works</h2>
+          <h2 className="text-2xl font-semibold text-[#6B6B6B]">How It Works</h2>
           <p>
             Simply snap a photo or upload an image, and Snap and Sense will analyze
             it using state-of-the-art computer vision technology to provide you with
             detailed insights about what's in the image.
           </p>
 
-          <h2>Use Cases</h2>
+          <h2 className="text-2xl font-semibold text-[#6B6B6B]">Use Cases</h2>
           <p>
             Perfect for identifying objects, understanding scenes, cataloging items,
             and getting quick information about your visual world.
           </p>
         </div>
 
-        <div className="flex gap-4 justify-center mb-16">
-          <a
-            href="#"
-            className="inline-block px-8 py-4 bg-black text-white rounded-md text-sm font-medium hover:bg-zinc-800 transition"
-          >
-            Coming Soon
-          </a>
-        </div>
-
-        <div className="text-center">
-          <a
-            href="/"
-            className="inline-block px-6 py-3 border border-black rounded-md text-sm font-medium hover:bg-black hover:text-white transition"
-          >
-            ← Back to Home
-          </a>
+        <div className="text-center pb-20">
+          <Button variant="secondary" href="/apps">
+            ← Back to Apps
+          </Button>
         </div>
       </div>
-    </main>
+    </div>
   );
 }
