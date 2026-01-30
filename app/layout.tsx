@@ -1,6 +1,6 @@
 import "./globals.css";
-import Nav from "./components/Nav";
-import Footer from "./components/Footer";
+import Nav from "@/components/global/Nav";
+import Footer from "@/components/global/Footer";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 
